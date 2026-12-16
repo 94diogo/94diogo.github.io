@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diogo Ferreira · Sites e apps (layout B, vitrine em grade)</title>
+<meta name="description" content="Sites e apps para empresas, desenvolvidos por Diogo Ferreira. Projetos entregues, valores mínimos e como funciona a contratação.">
+<meta name="theme-color" content="#1F5C63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ECEEEC;
+    --ink: #1B2123;
+    --ink-2: #333D40;
+    --teal: #1F5C63;
+    --teal-deep: #163F44;
+    --teal-soft: #D3E6E4;
+    --clay: #A4553A;
+    --clay-soft: #F1DACD;
+    --mustard: #E0A93B;
+    --cacau: #4A3A32;
+    --display: "Schibsted Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); color-scheme: light; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { background: var(--paper); color: var(--ink); font-family: var(--display); font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+  .skip { position: absolute; left: 1rem; top: -3rem; background: var(--ink); color: var(--paper); padding: .5rem .9rem; text-decoration: none; font-weight: 700; }
+  .skip:focus { top: 1rem; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  /* Cabeçalho em faixa cheia */
+  .hero { background: var(--teal); color: #F4F1EC; padding: clamp(3rem, 7vw, 6rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+  .hero .wrap { display: grid; gap: 2.5rem; }
+  .hero h1 { font-size: clamp(3.4rem, 13vw, 11rem); font-weight: 900; line-height: .86; letter-spacing: -0.045em; }
+  .hero h1 em { font-style: normal; color: var(--mustard); }
+  .hero .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 2.5rem; align-items: end; max-width: 880px; }
+  .hero .role { font-size: clamp(1.1rem, 1.5vw, 1.35rem); max-width: 30ch; }
+  .hero .contact { display: grid; gap: .35rem; font-weight: 500; }
+  .hero .contact a { text-decoration: none; width: fit-content; border-bottom: 2px solid var(--mustard); }
+  .hero .contact a:hover { color: var(--mustard); }
+  .hero .contact span { color: #BFD6D3; }
+
+  /* Seções */
+  section.block { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .label { display: inline-block; font-weight: 900; font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -0.03em; line-height: 1; margin-bottom: 2rem; }
+  .label::after { content: ""; display: block; width: 100%; height: 10px; margin-top: .6rem; background: linear-gradient(90deg, var(--teal) 0 25%, var(--clay) 25% 50%, var(--mustard) 50% 75%, var(--cacau) 75% 100%); }
+
+  /* Projetos: grade de cores, cada projeto com a sua */
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .tile { position: relative; overflow: hidden; padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; background: #fff; }
+  .tile > * { position: relative; }
+  .tile h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+  .tile p { max-width: 52ch; color: var(--ink-2); }
+  .tile .logo { background: #fff; border-radius: 12px; padding: .65rem .9rem; width: fit-content; display: flex; align-items: center; }
+  .tile .logo img { height: 52px; width: auto; max-width: 200px; }
+  .tile .logo img.app-icon { width: 56px; height: 56px; border-radius: 12px; }
+  .tile .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .95rem; font-weight: 500; }
+  .tile .links a { text-decoration: none; border-bottom: 2px solid currentColor; }
+  .tile .links a:hover { opacity: .7; }
+  /* Um único motivo por card: um arco que nasce da borda superior direita */
+  .tile::before { content: ""; position: absolute; top: -90px; right: -90px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.14); }
+
+  .c-teal { background: var(--teal); color: #F4F1EC; }
+  .c-teal p { color: #DCEBE9; }
+  .c-teal .links a { border-color: var(--mustard); }
+  .c-clay { background: var(--clay); color: #FBF6F2; }
+  .c-clay p { color: #F7E6DC; }
+  .c-clay .links a { border-color: var(--teal-soft); }
+  .c-mustard { background: var(--mustard); color: var(--ink); }
+  .c-mustard p { color: #2A2116; }
+  .c-mustard::before { background: rgba(255,255,255,.3); }
+  .c-cacau { background: var(--cacau); color: #F4EFEA; }
+  .c-cacau p { color: #E2D6CC; }
+  .c-cacau .links a { border-color: var(--mustard); }
+  .c-soft { background: var(--teal-soft); color: var(--ink); }
+  .c-soft::before { background: rgba(31,92,99,.14); }
+  .c-blush { background: var(--clay-soft); color: var(--ink); }
+  .c-blush::before { background: rgba(164,85,58,.16); }
+
+  .p-rioagro { grid-column: span 4; grid-row: span 2; }
+  .p-podio, .p-aplica, .p-prumo { grid-column: span 2; }
+  .p-rede { grid-column: span 4; }
+  .p-fsfa, .p-colina { grid-column: span 3; }
+  .p-claude { grid-column: span 6; }
+
+  .p-rioagro .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .p-rioagro .gallery img { aspect-ratio: 560 / 1217; object-fit: cover; object-position: top; border-radius: 6px; }
+  .p-rioagro .sub-title { font-weight: 500; color: #DCEBE9; }
+
+  /* Valores: colunas cheias de cor */
+  .values { background: var(--cacau); color: #F4EFEA; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .values .label { color: #F4EFEA; }
+  .values .label::after { background: linear-gradient(90deg, var(--mustard) 0 25%, var(--teal-soft) 25% 50%, var(--clay-soft) 50% 75%, #fff 75% 100%); }
+  .values .intro { color: #E2D6CC; max-width: 58ch; margin-bottom: 2rem; }
+  .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .price { padding: 1.5rem; display: grid; gap: .75rem; align-content: start; min-height: 240px; color: var(--ink); }
+  .price h3 { font-size: 1.05rem; font-weight: 800; }
+  .price .amount { font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+  .price p { font-size: .95rem; color: var(--ink-2); }
+  .price:nth-child(1) { background: var(--mustard); }
+  .price:nth-child(2) { background: var(--teal-soft); }
+  .price:nth-child(3) { background: var(--clay-soft); }
+  .price:nth-child(4) { background: #fff; }
+  .values .note { margin-top: 1.5rem; color: #E2D6CC; max-width: 62ch; }
+  .values .note strong { color: #F4EFEA; }
+
+  /* Como funciona */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .step { padding: 1.5rem; display: grid; gap: .6rem; align-content: start; min-height: 200px; }
+  .step:nth-child(1) { background: var(--teal); color: #F4F1EC; }
+  .step:nth-child(1) p { color: #DCEBE9; }
+  .step:nth-child(2) { background: var(--clay); color: #FBF6F2; }
+  .step:nth-child(2) p { color: #F7E6DC; }
+  .step:nth-child(3) { background: var(--mustard); color: var(--ink); }
+  .step:nth-child(3) p { color: #2A2116; }
+  .step:nth-child(4) { background: var(--cacau); color: #F4EFEA; }
+  .step:nth-child(4) p { color: #E2D6CC; }
+  .step h3 { font-size: 1.1rem; font-weight: 800; }
+  .step p { font-size: .98rem; }
+
+  /* Fechamento */
+  .closing { background: var(--clay); color: #FBF6F2; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .closing a.big { display: inline-block; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; letter-spacing: -0.035em; line-height: .98; text-decoration: none; color: #FBF6F2; border-bottom: 6px solid var(--mustard); }
+  .closing a.big:hover { color: var(--mustard); }
+  .closing .sub { margin-top: 1.25rem; color: #F7E6DC; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .p-rioagro, .p-podio, .p-aplica, .p-prumo, .p-rede, .p-fsfa, .p-colina, .p-claude { grid-column: span 2; grid-row: auto; }
+    .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .grid, .price-grid, .steps { grid-template-columns: 1fr; }
+    .p-rioagro, .p-podio, .p-aplica, .p-prumo, .p-rede, .p-fsfa, .p-colina, .p-claude { grid-column: auto; }
+    .p-rioagro .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Versão PDF: A4, cores exatas, cards que não quebram entre páginas */
+  @page { size: A4; margin: 12mm 10mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-size: 10pt; overflow: visible; }
+    .skip { display: none; }
+    .wrap { max-width: none; padding: 0 2mm; }
+    .hero { padding: 10mm 0 8mm; }
+    .hero h1 { font-size: 34pt; line-height: .9; }
+    .hero .info { gap: 4mm 8mm; }
+    .hero .role { font-size: 11pt; }
+    section.block { padding: 6mm 0; }
+    .label { font-size: 20pt; margin-bottom: 4mm; break-after: avoid; }
+    .grid { gap: 3mm; }
+    .tile { break-inside: avoid; padding: 4mm; gap: 2.5mm; }
+    .tile h3 { font-size: 12pt; }
+    .tile p { font-size: 9pt; line-height: 1.45; }
+    .tile .logo { padding: 1.5mm 2.5mm; }
+    .tile .logo img { height: 30px; max-width: 120px; }
+    .tile .logo img.app-icon { width: 36px; height: 36px; }
+    .tile .links { font-size: 8.5pt; }
+    .p-rioagro .gallery { gap: 1.5mm; }
+    .p-rioagro .sub-title { font-size: 9pt; }
+    .values { padding: 6mm 0; }
+    .values .label { margin-bottom: 3mm; }
+    .price { min-height: 0; padding: 3.5mm; }
+    .price h3 { font-size: 9.5pt; }
+    .price .amount { font-size: 13pt; }
+    .price p { font-size: 8.5pt; }
+    .values .note { font-size: 8.5pt; margin-top: 3mm; }
+    .steps { gap: 3mm; }
+    .step { min-height: 0; padding: 3.5mm; break-inside: avoid; }
+    .step h3 { font-size: 10pt; }
+    .step p { font-size: 8.5pt; }
+    .closing { padding: 8mm 0; break-inside: avoid; }
+    .closing a.big { font-size: 22pt; }
+    .closing .sub { font-size: 9pt; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Diogo<br><em>Ferreira</em></h1>
+    <div class="info">
+      <p class="role">Sites e apps para empresas, de uma página à plataforma com painel de administração.</p>
+      <div class="contact">
+        <a href="https://wa.me/5521997772031">WhatsApp (21) 99777-2031</a>
+        <a href="mailto:diogofornif@gmail.com">diogofornif@gmail.com</a>
+        <span>Rio de Janeiro</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap">
+
+  <section class="block">
+    <h2 class="label">Projetos</h2>
+    <div class="grid">
+
+      <article class="tile c-teal p-rioagro">
+        <div class="logo"><img src="assets/logos/rio-agro.svg" alt="Logotipo do Rio+Agro" width="240" height="163"></div>
+        <h3>Site oficial do evento</h3>
+        <p>Apresenta o fórum agroambiental no Riocentro em português e inglês: pilares, programação, parceiros e galeria. Para expositores e patrocinadores, é onde a decisão de participar começa.</p>
+        <div class="links"><a href="https://riomaisagro.com/">riomaisagro.com</a></div>
+        <p class="sub-title">App oficial do evento: programação com aviso antes de cada palestra, mapa 3D do pavilhão, contatos e reuniões entre participantes.</p>
+        <div class="gallery">
+          <img src="assets/app/app-1.webp" alt="Tela inicial do app Rio+Agro no iPhone" width="560" height="1217" loading="lazy">
+          <img src="assets/app/app-2.webp" alt="Tela da programação do app Rio+Agro" width="560" height="1217" loading="lazy">
+          <img src="assets/app/app-3.webp" alt="Mapa 3D da feira no app Rio+Agro" width="560" height="1217" loading="lazy">
+          <img src="assets/app/app-4.webp" alt="Tela do estande da própria empresa no app Rio+Agro" width="560" height="1217" loading="lazy">
+        </div>
+        <div class="links">
+          <a href="https://app.riomaisagro.com/">Versão web</a>
+          <a href="https://apps.apple.com/br/app/rio-agro-f%C3%B3rum-internacional/id6841092820">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.riomaisagro.app">Google Play</a>
+        </div>
+      </article>
+
+      <article class="tile c-soft p-podio">
+        <div class="logo"><img src="assets/logos/podio.png" alt="Logotipo da Fundação Pódio" width="600" height="204"></div>
+        <h3>Site institucional</h3>
+        <p>Apresenta a Fundação Pódio, que une golfe, games, inclusão e educação ambiental. Cada projeto mostra o que é, onde acontece e como participar.</p>
+        <div class="links"><a href="https://fundacaopodio.com.br/">fundacaopodio.com.br</a></div>
+      </article>
+
+      <article class="tile c-blush p-aplica">
+        <div class="logo"><img src="assets/logos/aplica.png" alt="Logotipo da Aplica" width="148" height="120"></div>
+        <h3>Site institucional</h3>
+        <p>Apresenta as soluções estratégicas da Aplica para o agronegócio, com serviços, notícias e contato direto pelo WhatsApp.</p>
+        <div class="links"><a href="https://aplicaagro.com.br/">aplicaagro.com.br</a></div>
+      </article>
+
+      <article class="tile c-mustard p-prumo">
+        <div class="logo"><img src="assets/logos/prumo.png" alt="Logotipo da Prumo Comunicação" width="282" height="120"></div>
+        <h3>Site de agência</h3>
+        <p>Mostra o trabalho da Prumo Comunicação em branding, eventos, redes sociais e campanhas. O formulário de proposta leva o interesse do visitante direto para a agência.</p>
+        <div class="links"><a href="https://prumocomunicacao.com.br/">prumocomunicacao.com.br</a></div>
+      </article>
+
+      <article class="tile c-cacau p-rede">
+        <div class="logo"><img src="assets/logos/rede-criativa.png" alt="Logotipo da Fundação Rede Criativa" width="360" height="120"></div>
+        <h3>Site institucional</h3>
+        <p>Quem somos, projetos, parceiros e transparência em um só lugar, além de caminhos para trabalhar com a instituição.</p>
+        <div class="links"><a href="https://redecriativa.org.br/">redecriativa.org.br</a></div>
+      </article>
+
+      <article class="tile c-soft p-fsfa">
+        <div class="logo"><img src="assets/logos/fsfa.svg" alt="Logotipo da FSFA" width="240" height="88"></div>
+        <h3>Site institucional</h3>
+        <p>Construído sobre a identidade visual da FSFA, para que a instituição seja reconhecida em cada contato digital.</p>
+        <div class="links"><a href="https://fundacaosfa.org.br/">fundacaosfa.org.br</a></div>
+      </article>
+
+      <article class="tile c-clay p-colina">
+        <div class="logo"><img src="assets/logos/colina-fc.png" alt="Logotipo da Colina FC" width="240" height="171"></div>
+        <h3>Loja virtual de torcedor</h3>
+        <p>Produtos de torcedor, com camisas de futebol de marcas como Nike e Kappa, em categorias próprias para achar o que procura sem percorrer a loja inteira.</p>
+        <div class="links"><a href="https://colinafc.com.br/">colinafc.com.br</a></div>
+      </article>
+
+      <article class="tile c-teal p-claude">
+        <div class="logo"><img src="assets/logos/claude-island.svg" alt="Logotipo do Claude Island" width="56" height="56"></div>
+        <h3>App para Windows, Mac e Linux</h3>
+        <p>Pílula fixa no topo da tela que mostra o andamento do Claude Code e quando ele precisa de você. Permite aprovar pedidos sem trocar de janela.</p>
+        <div class="links"><a href="https://94diogo.github.io/claude-island/">Página do app e download</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="wrap">
+      <h2 class="label">Valores</h2>
+      <p class="intro">Cada valor cobre estratégia da página, design sob medida, publicação no ar e duas rodadas de revisão. O valor final é fechado por escrito, depois de definido o escopo.</p>
+      <div class="price-grid">
+        <div class="price"><h3>Landing page</h3><div class="amount">A partir de R$ 1.500</div><p>Uma página focada em conversão, com formulário de contato e layout para celular e computador.</p></div>
+        <div class="price"><h3>Site institucional</h3><div class="amount">A partir de R$ 2.000</div><p>Até 5 páginas, com formulário de contato e layout para celular e computador.</p></div>
+        <div class="price"><h3>App ou sistema</h3><div class="amount">Sob consulta</div><p>Começa por um levantamento de escopo, com orçamento fechado por escrito.</p></div>
+        <div class="price"><h3>Manutenção mensal</h3><div class="amount">A partir de R$ 150 por mês</div><p>Monitoramento, backup, atualizações de segurança e até duas alterações pequenas de texto ou imagem por mês.</p></div>
+      </div>
+      <p class="note"><strong>Fora do valor:</strong> domínio e hospedagem, em nome do cliente; conteúdo, como textos e fotos; e páginas ou revisões além do previsto. Esses itens são cobrados à parte, com valor combinado antes.</p>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <h2 class="label">Como funciona</h2>
+    <div class="steps">
+      <div class="step"><h3>Entendemos o negócio</h3><p>Uma conversa para entender quem é o cliente, o que o site precisa resolver e o que vai gerar contatos. O escopo sai por escrito.</p></div>
+      <div class="step"><h3>Você avalia algo concreto</h3><p>Recebe a primeira versão navegável, para decidir com o projeto já na tela.</p></div>
+      <div class="step"><h3>Ajustamos juntos</h3><p>Duas rodadas de revisão estão incluídas. Pedidos fora do escopo chegam com preço antes de qualquer execução.</p></div>
+      <div class="step"><h3>O site entra no ar</h3><p>Publicação com domínio e hospedagem em nome do cliente e repasse completo de acesso. A manutenção mensal é opcional.</p></div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <a class="big" href="https://wa.me/5521997772031">Solicitar orçamento<br>pelo WhatsApp</a>
+      <p class="sub">(21) 99777-2031 · diogofornif@gmail.com</p>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
